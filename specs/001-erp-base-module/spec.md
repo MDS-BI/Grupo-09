@@ -8,6 +8,11 @@
 
 **Input**: User description: "Módulo de Contabilidad y Finanzas"
 
+## Contexto: Problema y Solución Propuesta
+
+- **Problema:** Las pequeñas y medianas organizaciones suelen gestionar sus operaciones contables mediante planillas manuales o registros fragmentados, lo que genera errores de cuadratura en asientos, pérdida de trazabilidad ante modificaciones, dificultad para controlar presupuestos por departamento y demoras en la obtención de indicadores de liquidez y rentabilidad.
+- **Solución propuesta:** Implementar el Módulo de Contabilidad y Finanzas de Atlas ERP, una aplicación web en español basada en partida doble estricta (escala fija de 4 decimales), catálogo jerárquico de cuentas, flujo de aprobación con segregación de funciones por rol, bitácora de auditoría inmutable con corrección únicamente vía reversas, análisis por centros de costo y generación automática de Estado de Resultados, Flujo de Caja y métricas en tiempo real.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Panel financiero para la toma de decisiones (Priority: P1)
