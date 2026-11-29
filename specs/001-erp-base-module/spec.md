@@ -275,6 +275,16 @@ Como Gerente de Finanzas, quiero configurar el período contable activo por defe
 - **Usuario del ERP (dependencia compartida)**: Identidad existente que se referencia como creador o aprobador. No se crea, duplica ni administra dentro del módulo financiero.
 - **Departamento del ERP (dependencia compartida)**: Centro de costo existente que se referencia desde las líneas de asiento. No se crea, duplica ni administra dentro del módulo financiero.
 
+## Justificación Metodológica y de Diseño de Datos por Historias de Usuario
+
+Para garantizar la coherencia entre los requerimientos de negocio, la arquitectura de datos y la implementación verificable, las historias de usuario se fundamentan en las siguientes decisiones metodológicas y de persistencia:
+
+- **Metodología Spec-Driven Development (US1–US12):** Todo el módulo se especifica mediante historias de usuario con criterios de aceptación verificables (*Given/When/Then*) y requerimientos funcionales trazables (`FR-001` a `FR-040`), asegurando que el código en `src/` sea reproducible directamente desde la carpeta `specs/`.
+- **Modelo de datos de partida doble e integridad referencial (US2, US3, US9, US11):** La separación entre encabezado (`Transaccion`), líneas de detalle (`Detalle_Transaccion`) y catálogo jerárquico (`Cuenta_Contable`) responde al estándar contable de partida doble. Las llaves foráneas (`id_cuenta`, `id_transaccion`, `id_cuenta_padre`) y la desactivación lógica (`activa = false`) en lugar de borrado físico evitan registros huérfanos y preservan la consistencia histórica de los estados financieros.
+- **Trazabilidad, inmutabilidad y control de acceso por rol (US4, US5, US10):** Para mitigar riesgos de fraude o alteración de registros contables, se adopta un flujo de estados unidireccional (`Borrador` $\rightarrow$ `Pendiente` $\rightarrow$ `Aprobada` $\rightarrow$ `Contabilizada`), segregación de funciones entre roles (`ADMIN`, `CONTADOR`, `USER`), corrección exclusiva mediante asientos de reversa enlazados (`id_transaccion_revertida`) y una bitácora global de auditoría de solo lectura (formato NDJSON append-only).
+- **Agregación por fuente única y centros de costo (US1, US6, US7, US8):** Los reportes financieros (Estado de Resultados, Flujo de Caja y métricas del Panel) consultan exclusivamente asientos en estado `Contabilizada` e identifican liquidez mediante el atributo booleano explícito `es_efectivo`, mientras que la imputación opcional por `id_departamento` permite evaluar rentabilidad por área sin duplicar los catálogos maestros del ERP anfitrión (`Usuario_Base`, `Departamento_Base`).
+- **Persistencia local versionada sin backend (US12):** Dado el alcance de MVP autónomo de una instancia contable, los datos se almacenan en `localStorage` estructurados por colecciones JSON con envoltorio de versión (`schemaVersion`), lo que permite restaurar el estado entre sesiones del navegador y validar la integridad del esquema sin requerir infraestructura de servidor externa.
+
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
